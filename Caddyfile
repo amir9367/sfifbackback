@@ -1,11 +1,16 @@
-admin.darmangahteboreza.ir {
-    reverse_proxy admin:8080
-}
+darmangahteboreza.ir, www.darmangahteboreza.ir, api.darmangahteboreza.ir, admin.darmangahteboreza.ir {
 
-booking.darmangahteboreza.ir {
-    reverse_proxy booking:8080
-}
+    @api host api.darmangahteboreza.ir
+    handle @api {
+        reverse_proxy api:8080
+    }
 
-api.darmangahteboreza.ir {
-    reverse_proxy api:8080
+    @admin host admin.darmangahteboreza.ir
+    handle @admin {
+        reverse_proxy admin:8080
+    }
+
+    handle {
+        reverse_proxy booking:8080
+    }
 }

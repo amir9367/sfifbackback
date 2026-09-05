@@ -19,6 +19,7 @@ public enum SmsType
     BookingConfirmation = 0,
     CancellationNotice = 1,
     CancelOtp = 2,
+    RescheduleNotice = 3,
 }
 
 public enum SmsStatus

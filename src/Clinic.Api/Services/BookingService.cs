@@ -271,9 +271,18 @@ public class BookingService(
 
         await EnsureNoConflictAsync(appointment.DoctorId, startsAtUtc, endsAtUtc, appointmentId, ct);
 
+        var oldStartJalali = JalaliDate.ToJalaliDateTime(appointment.StartsAt);
         appointment.StartsAt = startsAtUtc;
         appointment.EndsAt = endsAtUtc;
         await db.SaveChangesAsync(ct);
+
+        sms.Queue(SmsType.RescheduleNotice, appointment.Id, appointment.PatientPhone,
+            SmsTemplates.RescheduleNotice(
+                appointment.PatientName,
+                appointment.Doctor.FullName,
+                oldStartJalali,
+                JalaliDate.ToJalaliDateTime(startsAtUtc),
+                appointment.ShortCode));
 
         return appointment.ToDto(appointment.Doctor.FullName);
     }

@@ -20,12 +20,19 @@ public static class SmsTemplates
     public static string CancelOtp(string code) =>
         $"کد تایید لغو نوبت شما: {code}";
 
+    public static string RescheduleNotice(string patientName, string doctorName, string oldStartJalali, string newStartJalali, string shortCode)
+    {
+        var oldText = string.IsNullOrWhiteSpace(oldStartJalali) ? "" : $" از {oldStartJalali}";
+        return $"{patientName} عزیز، نوبت شما با دکتر {doctorName}{oldText} به تاریخ {newStartJalali} تغییر یافت. کد پیگیری: {shortCode}";
+    }
+
     public static string BodyFor(SmsType type, string patientName, string doctorName, string startJalali, string? extra = null) =>
         type switch
         {
             SmsType.BookingConfirmation => BookingConfirmation(patientName, doctorName, startJalali, extra ?? ""),
             SmsType.CancellationNotice => CancellationNotice(patientName, doctorName, startJalali, extra),
             SmsType.CancelOtp => CancelOtp(extra ?? ""),
+            SmsType.RescheduleNotice => RescheduleNotice(patientName, doctorName, "", startJalali, extra ?? ""),
             _ => throw new ArgumentOutOfRangeException(nameof(type)),
         };
 }

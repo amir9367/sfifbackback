@@ -87,4 +87,5 @@ export const SMS_TYPE_FA: Record<string, string> = {
   BookingConfirmation: 'تایید نوبت',
   CancellationNotice: 'اعلام لغو',
   CancelOtp: 'کد لغو',
+  RescheduleNotice: 'تغییر نوبت',
 }
